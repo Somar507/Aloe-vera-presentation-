@@ -1,0 +1,1150 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Growing My Own Aloe Vera</title>
+
+<style>
+
+*{
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:Arial,sans-serif;
+    margin:0;
+    background:#f7f3e8;
+    color:#203128;
+}
+
+.slide{
+    min-height:100vh;
+    padding:70px 8vw;
+    display:flex;
+    align-items:center;
+    position:relative;
+}
+
+.wrap{
+    max-width:1180px;
+    margin:auto;
+    width:100%;
+}
+
+.eyebrow{
+    font-weight:bold;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    color:#789b79;
+}
+
+h2{
+    font-size:clamp(2.3rem,5vw,4.5rem);
+    color:#173f32;
+    margin-top:15px;
+    margin-bottom:25px;
+}
+
+h3{
+    color:#173f32;
+}
+
+.lead,
+p,
+li{
+    font-size:1.05rem;
+    line-height:1.7;
+}
+
+
+/* =========================
+   NAVIGATION
+========================= */
+
+nav{
+    position:fixed;
+    top:18px;
+    right:25px;
+    z-index:100;
+    background:#fff;
+    padding:10px 15px;
+    border-radius:999px;
+    box-shadow:0 5px 20px rgba(0,0,0,.12);
+}
+
+nav a{
+    color:#173f32;
+    text-decoration:none;
+    font-weight:bold;
+    margin:0 7px;
+    font-size:.85rem;
+    transition:.2s;
+}
+
+nav a:hover{
+    color:#789b79;
+}
+
+
+/* =========================
+   HERO
+========================= */
+
+.hero{
+    color:white;
+
+    background:
+    linear-gradient(
+        90deg,
+        rgba(23,63,50,.94),
+        rgba(23,63,50,.65)
+    ),
+    url('https://static.hiamag.com/inline-images/%D8%A7%D9%84%D8%A3%D9%84%D9%88%D9%81%D9%8A%D8%B1%D8%A7%20%D8%A3%D8%AD%D8%AF%20%D8%A3%D9%81%D8%B6%D9%84%20%D8%A7%D9%84%D9%85%D9%83%D9%88%D9%86%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B7%D8%A8%D9%8A%D8%B9%D9%8A%D8%A9%20%D8%A7%D9%84%D9%85%D9%81%D9%8A%D8%AF%D8%A9%20%D9%84%D9%86%D9%85%D9%88%20%D8%A7%D9%84%D8%B4%D8%B9%D8%B1%20%D9%88%D8%AA%D8%AD%D8%B3%D9%8A%D9%86%20%D8%B5%D8%AD%D8%A9%20%D8%A7%D9%84%D8%B1%D8%A3%D8%B3.jpg')
+    center/cover;
+}
+
+.hero h1{
+    font-size:clamp(3rem,7vw,6.5rem);
+    line-height:.95;
+    margin:25px 0;
+}
+
+.hero h1 span{
+    color:#b8cf83;
+}
+
+.hero p{
+    max-width:850px;
+}
+
+
+/* =========================
+   GRIDS
+========================= */
+
+.grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:45px;
+    align-items:center;
+}
+
+.grid3{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:24px;
+}
+
+
+/* =========================
+   CARDS
+========================= */
+
+.card,
+.ingredients,
+.preparation{
+    background:white;
+    border-radius:22px;
+    padding:25px;
+    box-shadow:0 15px 45px rgba(23,63,50,.12);
+    margin-top:18px;
+}
+
+.card h3,
+.ingredients h3,
+.preparation h3{
+    margin-top:0;
+}
+
+
+/* =========================
+   MAIN PHOTOS
+========================= */
+
+.photo{
+    width:100%;
+    height:460px;
+    object-fit:cover;
+    border-radius:28px;
+    display:block;
+}
+
+
+/* =========================
+   GROWTH PROCESS
+========================= */
+
+.process{
+    background:#dfeee0;
+}
+
+.step{
+    background:white;
+    border-radius:22px;
+    overflow:hidden;
+    box-shadow:0 10px 30px rgba(23,63,50,.08);
+    transition:.3s ease;
+}
+
+.step:hover{
+    transform:translateY(-6px);
+    box-shadow:0 18px 40px rgba(23,63,50,.14);
+}
+
+.step div{
+    padding:20px;
+}
+
+.step h3{
+    margin-bottom:8px;
+}
+
+.smallphoto{
+    width:100%;
+    height:220px;
+    object-fit:cover;
+    display:block;
+}
+
+.number{
+    display:inline-flex;
+    width:42px;
+    height:42px;
+    border-radius:50%;
+    background:#2f6b4f;
+    color:white;
+    align-items:center;
+    justify-content:center;
+    font-weight:bold;
+}
+
+
+/* =========================
+   RECIPE
+========================= */
+
+.recipe{
+    background:#edf4e7;
+}
+
+.ingredients ul,
+.preparation ol{
+    padding-left:25px;
+}
+
+
+/* =========================
+   VIDEOS
+========================= */
+
+.videos-section{
+    background:#f7f3e8;
+    min-height:auto;
+    padding-top:100px;
+    padding-bottom:110px;
+}
+
+.videos-intro{
+    max-width:800px;
+}
+
+.video-grid{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(280px,380px));
+    justify-content:center;
+    gap:45px;
+    margin-top:45px;
+}
+
+.video-card{
+    background:white;
+    border-radius:28px;
+    overflow:hidden;
+    box-shadow:0 18px 50px rgba(23,63,50,.16);
+    transition:
+        transform .3s ease,
+        box-shadow .3s ease;
+}
+
+.video-card:hover{
+    transform:translateY(-8px);
+    box-shadow:0 25px 60px rgba(23,63,50,.22);
+}
+
+.video-wrapper{
+    width:100%;
+    aspect-ratio:9 / 16;
+    background:#102d24;
+    overflow:hidden;
+}
+
+.video-wrapper video{
+    width:100%;
+    height:100%;
+    display:block;
+    object-fit:cover;
+    background:#102d24;
+}
+
+.video-info{
+    padding:25px;
+}
+
+.video-info h3{
+    color:#173f32;
+    font-size:1.45rem;
+    margin:12px 0 10px;
+}
+
+.video-info p{
+    margin:0;
+    color:#40554a;
+    font-size:.98rem;
+    line-height:1.6;
+}
+
+.video-number{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    width:40px;
+    height:40px;
+    border-radius:50%;
+    background:#2f6b4f;
+    color:white;
+    font-weight:bold;
+}
+
+
+/* =========================
+   REFLECTION
+========================= */
+
+.reflection{
+    background:#173f32;
+    color:white;
+}
+
+.reflection h2{
+    color:white;
+}
+
+.reflection .card{
+    color:#203128;
+}
+
+
+/* =========================
+   FOOTER
+========================= */
+
+footer{
+    padding:45px;
+    text-align:center;
+    background:#102d24;
+    color:white;
+}
+
+footer h2{
+    color:white;
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media(max-width:800px){
+
+    .slide{
+        padding:70px 6vw;
+    }
+
+    .grid,
+    .grid3{
+        grid-template-columns:1fr;
+    }
+
+    nav{
+        display:none;
+    }
+
+    .photo{
+        height:350px;
+    }
+
+    .video-grid{
+        grid-template-columns:1fr;
+        max-width:380px;
+        margin-left:auto;
+        margin-right:auto;
+    }
+
+    .video-card{
+        width:100%;
+    }
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<!-- =========================
+     NAVIGATION
+========================= -->
+
+<nav>
+
+    <a href="#home">Home</a>
+    <a href="#plant">Plant</a>
+    <a href="#process">Growth</a>
+    <a href="#care">Care</a>
+    <a href="#recipe">Recipe</a>
+    <a href="#videos">Videos</a>
+    <a href="#reflection">Reflection</a>
+
+</nav>
+
+
+<!-- =========================
+     HOME
+========================= -->
+
+<section class="slide hero" id="home">
+
+    <div class="wrap">
+
+        <div class="eyebrow">
+            Urban Gardening • School Project
+        </div>
+
+        <h1>
+            Growing My Own
+            <span>Aloe Vera</span>
+        </h1>
+
+  
+
+        <p class="lead">
+            A visual journey through the aloe vera plant,
+            from planting and root development to healthy leaves,
+            harvesting, and a simple aloe vera recipe.
+        </p>
+
+        <p>
+            🌿 Plant • 🌱 Grow • 💧 Care • 🍋 Enjoy
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     THE PLANT
+========================= -->
+
+<section class="slide" id="plant">
+
+    <div class="wrap grid">
+
+
+        <div>
+
+            <div class="eyebrow">
+                02 • The Plant
+            </div>
+
+            <h2>
+                Meet Aloe Vera
+            </h2>
+
+            <p>
+                <strong>Presented by:</strong>
+                Somar Gallardo and Aram Rodríguez
+            </p>
+             
+
+             <p>
+                <strong>camon name:</strong>
+                Aloe vera / Aloe
+            </p>
+
+            <p>
+                <strong>Scientific name:</strong>
+                <em>Aloe vera</em>
+            </p>
+
+            <p>
+                Aloe vera is a succulent plant with thick,
+                fleshy leaves that store water. The leaves grow
+                in a rosette and have small teeth along their edges.
+            </p>
+
+
+            <div class="card">
+
+                <h3>
+                    Why choose aloe vera?
+                </h3>
+
+                <p>
+                    Aloe vera is interesting to grow because its
+                    leaves are easy to observe, its water-storage
+                    adaptation is visible, and new growth develops
+                    from the center.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!--
+            REAL ALOE VERA PHOTO
+            Backup image included with onerror
+        -->
+
+        <img
+            class="photo"
+            src="https://aloeverahq.com/wp-content/uploads/2017/02/Growing-An-Aloe-Vera-Plant-From-Seeds.jpeg"
+            onerror="this.onerror=null;this.src='https://static.hiamag.com/inline-images/%D8%A7%D9%84%D8%A3%D9%84%D9%88%D9%81%D9%8A%D8%B1%D8%A7%20%D8%A3%D8%AD%D8%AF%20%D8%A3%D9%81%D8%B6%D9%84%20%D8%A7%D9%84%D9%85%D9%83%D9%88%D9%86%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B7%D8%A8%D9%8A%D8%B9%D9%8A%D8%A9%20%D8%A7%D9%84%D9%85%D9%81%D9%8A%D8%AF%D8%A9%20%D9%84%D9%86%D9%85%D9%88%20%D8%A7%D9%84%D8%B4%D8%B9%D8%B1%20%D9%88%D8%AA%D8%AD%D8%B3%D9%8A%D9%86%20%D8%B5%D8%AD%D8%A9%20%D8%A7%D9%84%D8%B1%D8%A3%D8%B3.jpg';"
+            alt="Aloe vera plant"
+        >
+
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     GROWTH PROCESS
+========================= -->
+
+<section class="slide process" id="process">
+
+    <div class="wrap">
+
+        <div class="eyebrow">
+            03 • Growth Process
+        </div>
+
+        <h2>
+            From Planting to New Leaves
+        </h2>
+
+
+        <div class="grid3">
+
+
+            <!-- STEP 1 -->
+
+            <article class="step">
+
+                <img
+                    class="smallphoto"
+                    src="https://s.alicdn.com/%40sc02/kf/H80fb0d64a3de4c6ab1cb8e727c1aeb14S.jpg"
+                    alt="Planting aloe vera"
+                >
+
+                <div>
+
+                    <span class="number">1</span>
+
+                    <h3>
+                        Planting
+                    </h3>
+
+                    <p>
+                        A healthy aloe plant or offset is placed
+                        in soil that drains water well.
+                    </p>
+
+                </div>
+
+            </article>
+
+
+            <!-- STEP 2 -->
+
+            <article class="step">
+
+                <img
+                    class="smallphoto"
+                    src="https://sc02.alicdn.com/kf/H4c3c271225a745eeb8f0fac8bc038313R.png"
+                    alt="Aloe vera roots"
+                >
+
+                <div>
+
+                    <span class="number">2</span>
+
+                    <h3>
+                        Root Development
+                    </h3>
+
+                    <p>
+                        The plant establishes its roots and adapts
+                        to its new environment.
+                    </p>
+
+                </div>
+
+            </article>
+
+
+            <!-- STEP 3 - LEAF GROWTH -->
+
+            <article class="step">
+
+                <img
+                    class="smallphoto"
+                    src="https://static.hiamag.com/inline-images/%D8%A7%D9%84%D8%A3%D9%84%D9%88%D9%81%D9%8A%D8%B1%D8%A7%20%D8%A3%D8%AD%D8%AF%20%D8%A3%D9%81%D8%B6%D9%84%20%D8%A7%D9%84%D9%85%D9%83%D9%88%D9%86%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B7%D8%A8%D9%8A%D8%B9%D9%8A%D8%A9%20%D8%A7%D9%84%D9%85%D9%81%D9%8A%D8%AF%D8%A9%20%D9%84%D9%86%D9%85%D9%88%20%D8%A7%D9%84%D8%B4%D8%B9%D8%B1%20%D9%88%D8%AA%D8%AD%D8%B3%D9%8A%D9%86%20%D8%B5%D8%AD%D8%A9%20%D8%A7%D9%84%D8%B1%D8%A3%D8%B3.jpg"
+                    onerror="this.onerror=null;this.src='https://aloeverahq.com/wp-content/uploads/2017/02/Growing-An-Aloe-Vera-Plant-From-Seeds.jpeg';"
+                    alt="Aloe vera leaf growth"
+                >
+
+                <div>
+
+                    <span class="number">3</span>
+
+                    <h3>
+                        Leaf Growth
+                    </h3>
+
+                    <p>
+                        New leaves emerge from the center and
+                        gradually make the plant fuller.
+                    </p>
+
+                </div>
+
+            </article>
+
+
+            <!-- STEP 4 -->
+
+            <article class="step">
+
+                <img
+                    class="smallphoto"
+                    src="https://www.cultivopasoapaso.com/wp-content/uploads/2024/09/Maceta-Aloe-Vera.jpg"
+                    alt="Healthy aloe vera plant"
+                >
+
+                <div>
+
+                    <span class="number">4</span>
+
+                    <h3>
+                        Healthy Plant
+                    </h3>
+
+                    <p>
+                        The leaves become larger and stronger as
+                        the aloe continues to grow.
+                    </p>
+
+                </div>
+
+            </article>
+
+
+            <!-- STEP 5 -->
+
+            <article class="step">
+
+                <img
+                    class="smallphoto"
+                    src="https://s.alicdn.com/%40sc02/kf/S5670462be3134f599a588f518d7cd78au.jpg"
+                    alt="Mature aloe vera"
+                >
+
+                <div>
+
+                    <span class="number">5</span>
+
+                    <h3>
+                        Maturity
+                    </h3>
+
+                    <p>
+                        A mature aloe vera develops several thick
+                        leaves around its central growing point.
+                    </p>
+
+                </div>
+
+            </article>
+
+
+            <!-- STEP 6 -->
+
+            <article class="step">
+
+                <img
+                    class="smallphoto"
+                    src="https://sc02.alicdn.com/kf/H4c3c271225a745eeb8f0fac8bc038313R.png"
+                    alt="Aloe vera harvest"
+                >
+
+                <div>
+
+                    <span class="number">6</span>
+
+                    <h3>
+                        Harvest
+                    </h3>
+
+                    <p>
+                        When appropriate, a mature outer leaf can
+                        be removed for a prepared aloe-based use.
+                    </p>
+
+                </div>
+
+            </article>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     PLANT CARE
+========================= -->
+
+<section class="slide" id="care">
+
+    <div class="wrap grid">
+
+
+        <img
+            class="photo"
+            src="https://www.cultivopasoapaso.com/wp-content/uploads/2024/09/Maceta-Aloe-Vera.jpg"
+            onerror="this.onerror=null;this.src='https://aloeverahq.com/wp-content/uploads/2017/02/Growing-An-Aloe-Vera-Plant-From-Seeds.jpeg';"
+            alt="Aloe vera plant care"
+        >
+
+
+        <div>
+
+            <div class="eyebrow">
+                04 • Plant Care
+            </div>
+
+            <h2>
+                What Aloe Vera Needs
+            </h2>
+
+
+            <div class="card">
+
+                <h3>
+                    ☀️ Light
+                </h3>
+
+                <p>
+                    Aloe vera grows well with bright light
+                    and suitable sunlight.
+                </p>
+
+            </div>
+
+
+            <div class="card">
+
+                <h3>
+                    💧 Water
+                </h3>
+
+                <p>
+                    Because aloe stores water in its leaves,
+                    the soil should not remain constantly wet.
+                </p>
+
+            </div>
+
+
+            <div class="card">
+
+                <h3>
+                    🌱 Soil
+                </h3>
+
+                <p>
+                    Well-draining soil helps prevent excess
+                    moisture around the roots.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     RECIPE
+========================= -->
+
+<section class="slide recipe" id="recipe">
+
+    <div class="wrap">
+
+        <div class="eyebrow">
+            05 • Aloe Vera Food
+        </div>
+
+        <h2>
+            Aloe Vera & Lemon Drink
+        </h2>
+
+
+        <div class="grid">
+
+
+            <img
+                class="photo"
+                src="https://img-global.cpcdn.com/steps/d164cdb7409cdf36/400x400cq80/photo.jpg"
+                alt="Refreshing aloe vera lemon drink"
+            >
+
+
+            <div>
+
+
+                <div class="ingredients">
+
+                    <h3>
+                        Ingredients
+                    </h3>
+
+                    <ul>
+
+                        <li>
+                            1 glass of cold water
+                        </li>
+
+                        <li>
+                            Fresh lemon or lime juice
+                        </li>
+
+                        <li>
+                            A small amount of food-grade,
+                            properly prepared aloe vera gel
+                        </li>
+
+                        <li>
+                            Optional: a little honey
+                        </li>
+
+                    </ul>
+
+                </div>
+
+
+                <div
+                    class="preparation"
+                    style="margin-top:20px"
+                >
+
+                    <h3>
+                        Preparation
+                    </h3>
+
+                    <ol>
+
+                        <li>
+                            Use only food-grade aloe vera gel
+                            prepared for consumption.
+                        </li>
+
+                        <li>
+                            Mix a small amount with cold water.
+                        </li>
+
+                        <li>
+                            Add lemon or lime juice.
+                        </li>
+
+                        <li>
+                            Stir well and serve chilled.
+                        </li>
+
+                    </ol>
+
+                </div>
+
+
+                <div
+                    class="card"
+                    style="margin-top:20px"
+                >
+
+                    <h3>
+                        Important
+                    </h3>
+
+                    <p>
+                        Do not consume raw aloe latex from the leaf.
+                        Use a commercially prepared food-grade aloe
+                        product or properly prepared edible gel.
+                    </p>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     VIDEOS
+========================= -->
+
+<section class="slide videos-section" id="videos">
+
+    <div class="wrap">
+
+
+        <div class="eyebrow">
+            06 • Videos
+        </div>
+
+        <h2>
+            Watch & Learn 🌿
+        </h2>
+
+        <div class="videos-intro">
+
+            <p class="lead">
+                Watch these videos to learn more about aloe vera,
+                from planting the plant to preparing a refreshing
+                aloe vera lemonade.
+            </p>
+
+        </div>
+
+
+        <div class="video-grid">
+
+
+            <!-- VIDEO 1 -->
+
+            <article class="video-card">
+
+                <div class="video-wrapper">
+
+                    <video
+                        controls
+                        playsinline
+                        preload="metadata"
+                    >
+
+                        <source
+                            src="c:\Users\galla\Downloads\aloe\Aram Rodríguez video plant.mp4"
+                            type="video/mp4"
+                        >
+
+                        Your browser does not support
+                        the video tag.
+
+                    </video>
+
+                </div>
+
+
+                <div class="video-info">
+
+                    <span class="video-number">
+                        01
+                    </span>
+
+                    <h3>
+                        🌱 Planting Aloe Vera
+                    </h3>
+
+                    <p>
+                        Learn how to plant aloe vera correctly
+                        and give it the right conditions to grow
+                        healthy and strong.
+                    </p>
+
+                </div>
+
+            </article>
+
+
+            <!-- VIDEO 2 -->
+
+            <article class="video-card">
+
+                <div class="video-wrapper">
+
+                    <video
+                        controls
+                        playsinline
+                        preload="metadata"
+                    >
+
+                        <source
+                            src="c:\Users\galla\Downloads\aloe\aloe vera Somar Gallardo.mp4"
+                            type="video/mp4"
+                        >
+
+                        Your browser does not support
+                        the video tag.
+
+                    </video>
+
+                </div>
+
+
+                <div class="video-info">
+
+                    <span class="video-number">
+                        02
+                    </span>
+
+                    <h3>
+                        🍋 Aloe Vera Lemonade
+                    </h3>
+
+                    <p>
+                        Watch how to prepare a refreshing aloe
+                        vera lemonade using properly prepared
+                        food-grade aloe vera gel.
+                    </p>
+
+                </div>
+
+            </article>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     REFLECTION
+========================= -->
+
+<section class="slide reflection" id="reflection">
+
+    <div class="wrap grid">
+
+
+        <div>
+
+            <div
+                class="eyebrow"
+                style="color:#b8cf83"
+            >
+                07 • What I Learned
+            </div>
+
+            <h2>
+                Growing Aloe Vera Taught Me...
+            </h2>
+
+            <p>
+                Growing a plant requires patience,
+                responsibility, observation, and consistency.
+            </p>
+
+            <p>
+                Aloe vera also shows how plants can adapt
+                to their environment by storing water inside
+                their thick leaves.
+            </p>
+
+            <p>
+                Following the growth process makes it easier
+                to understand how roots, leaves, water, light,
+                and soil work together to support a living plant.
+            </p>
+
+        </div>
+
+
+        <div class="card">
+
+            <h3>
+                🌿 Final Reflection
+            </h3>
+
+            <p>
+                This project helped me appreciate plants and
+                the responsibility involved in caring for them.
+            </p>
+
+            <p>
+                Watching aloe vera develop new leaves made the
+                process of plant growth easier to understand.
+            </p>
+
+            <p>
+                <strong>
+                    Grow • Care • Learn • Enjoy
+                </strong>
+            </p>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     FOOTER
+========================= -->
+
+<footer>
+
+    <h2>
+        Thank You! 🌿
+    </h2>
+
+    <p>
+        Growing My Own Aloe Vera
+    </p>
+
+    <p>
+        Presentation by Somar Gallardo and Aram Rodríguez
+    </p>
+
+</footer>
+
+
+</body>
+</html>
+
+```
